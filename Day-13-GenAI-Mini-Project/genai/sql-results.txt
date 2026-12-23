@@ -1,0 +1,46 @@
+SELECT department, COUNT(*) AS students
+FROM student_service_db.students
+GROUP BY department
+ORDER BY department
+
++------------+----------+
+| department | students |
++------------+----------+
+| ECE        |        1 |
+| IT         |        1 |
++------------+----------+
+2 rows in set (0.00 sec)
+
+SELECT s.student_name, c.title, m.score
+FROM marks_service_db.marks m
+JOIN student_service_db.students s ON s.id = m.student_id
+JOIN course_service_db.courses c ON c.id = m.course_id
+ORDER BY m.score DESC
+
++--------------+------------------+-------+
+| student_name | title            | score |
++--------------+------------------+-------+
+| Bhavya Sri   | Database Systems |    91 |
+| Anil Kumar   | Java Programming |    84 |
++--------------+------------------+-------+
+2 rows in set (0.00 sec)
+
+SELECT s.student_name, m.score
+FROM marks_service_db.marks m
+JOIN student_service_db.students s ON s.id = m.student_id
+WHERE m.score > (SELECT AVG(score) FROM marks_service_db.marks)
+
++--------------+-------+
+| student_name | score |
++--------------+-------+
+| Bhavya Sri   |    91 |
++--------------+-------+
+1 row in set (0.00 sec)
+
+SELECT s.student_name
+FROM student_service_db.students s
+LEFT JOIN marks_service_db.marks m ON m.student_id = s.id
+WHERE m.id IS NULL
+
+Empty set (0.00 sec)
+
