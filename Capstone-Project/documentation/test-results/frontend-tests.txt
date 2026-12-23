@@ -1,0 +1,8 @@
+ RUN  v4.1.12 frontend
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  01:39:14
+   Duration  1.90s (transform 60ms, setup 0ms, import 390ms, tests 133ms, environment 1.16s)
+
