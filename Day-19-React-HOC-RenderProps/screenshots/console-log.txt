@@ -1,0 +1,6 @@
+[withLogger] StudentList rendered
+[withLogger] CourseList rendered
+[withLogger] StudentList mounted
+[withLogger] CourseList mounted
+[withLogger] StudentList unmounted
+[withLogger] CourseList unmounted
