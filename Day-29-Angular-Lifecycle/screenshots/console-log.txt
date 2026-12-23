@@ -1,0 +1,14 @@
+ngOnChanges: (none) -> CSE
+ngOnInit: loading students and starting timer
+ngDoCheck
+ngAfterContentInit
+ngAfterContentChecked
+ngAfterViewInit
+ngAfterViewChecked
+--- click: Change department ---
+ngOnChanges: CSE -> ECE
+ngDoCheck
+ngAfterContentChecked
+ngAfterViewChecked
+--- click: Destroy component ---
+ngOnDestroy: timer cleared
