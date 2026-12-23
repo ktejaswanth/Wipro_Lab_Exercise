@@ -1,0 +1,32 @@
+<div class="card">
+  <h2>{{ form.id ? 'Update student' : 'Add student' }}</h2>
+  <input [(ngModel)]="form.name" placeholder="Name" />
+  <input [(ngModel)]="form.department" placeholder="Department" />
+  <input type="number" [(ngModel)]="form.marks" placeholder="Marks" aria-label="Marks" />
+  <button (click)="save()">{{ form.id ? 'Update' : 'Add' }}</button>
+</div>
+
+<table>
+  <tr><th>ID</th><th>Name</th><th>Department</th><th>Marks</th><th></th></tr>
+  @for (s of students(); track s.id) {
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.department }}</td>
+      <td>{{ s.marks }}</td>
+      <td>
+        <button (click)="edit(s)">Edit</button>
+        <button (click)="remove(s.id)">Delete</button>
+      </td>
+    </tr>
+  }
+</table>
+
+<div class="card">
+  <h3>Find by id</h3>
+  <input type="number" [(ngModel)]="searchId" aria-label="Student id" />
+  <button (click)="find()">Find</button>
+  @if (found) {
+    <p>Found: {{ found.name }} ({{ found.department }})</p>
+  }
+</div>
