@@ -1,0 +1,42 @@
+Day 09 - Eureka and Feign
+
+Root Add course
+  POST http://localhost:18082/api/courses [201 Created, 216B, 230ms]
+  Pass  Status is 201
+
+Root Add student
+  POST http://localhost:18081/api/students [201 Created, 250B, 227ms]
+  Pass  Status is 201
+
+Root Add marks (checks student and course through Feign)
+  POST http://localhost:18083/api/marks [201 Created, 215B, 391ms]
+  Pass  Status is 201
+
+Root Marks for unknown student
+  POST http://localhost:18083/api/marks [404 Not Found, 269B, 47ms]
+  Pass  Status is 404
+
+Root Student report (calls course and marks services)
+  GET http://localhost:18081/api/students/1/report [200 OK, 308B, 527ms]
+  Pass  Status is 200
+  Pass  has course title
+
+---------------------------------------------------------------------
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                  5 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                  5 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  0 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                  6 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 1850ms                                        |
+---------------------------------------------------------------------
+| total data received: 416B (approx)                                |
+---------------------------------------------------------------------
+| average response time: 284ms [min: 47ms, max: 527ms, s.d.: 162ms] |
+---------------------------------------------------------------------
