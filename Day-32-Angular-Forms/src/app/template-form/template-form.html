@@ -1,0 +1,36 @@
+<form class="card" #form="ngForm" (ngSubmit)="submit(form)" novalidate>
+  <h2>Template-driven registration</h2>
+
+  <div>
+    <input name="studentName" placeholder="Name" [(ngModel)]="student.studentName" #name="ngModel" required minlength="3" />
+    @if (name.touched && name.errors?.['required']) {
+      <span class="error">Name is required</span>
+    } @else if (name.touched && name.errors?.['minlength']) {
+      <span class="error">Name needs at least 3 letters</span>
+    }
+  </div>
+
+  <div>
+    <input name="email" placeholder="Email" [(ngModel)]="student.email" #email="ngModel" required email />
+    @if (email.touched && email.errors) {
+      <span class="error">Enter a valid email</span>
+    }
+  </div>
+
+  <div>
+    <input name="department" placeholder="Department" [(ngModel)]="student.department" #dept="ngModel" required pattern="[A-Z]{2,5}" />
+    @if (dept.touched && dept.errors) {
+      <span class="error">Use a code of 2 to 5 capital letters, e.g. CSE</span>
+    }
+  </div>
+
+  <div>
+    <input name="marks" type="number" placeholder="Marks" [(ngModel)]="student.marks" #marks="ngModel" required min="0" max="100" />
+    @if (marks.touched && marks.errors) {
+      <span class="error">Marks must be between 0 and 100</span>
+    }
+  </div>
+
+  <button type="submit">Register</button>
+  <p>{{ message() }}</p>
+</form>

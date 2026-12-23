@@ -1,0 +1,31 @@
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Reactive registration</h2>
+
+  <div>
+    <input formControlName="studentName" placeholder="Name" />
+    @if (invalid('studentName')) {
+      <span class="error">Name is required (at least 3 letters)</span>
+    }
+  </div>
+  <div>
+    <input formControlName="email" placeholder="Email" />
+    @if (invalid('email')) {
+      <span class="error">Enter a valid email</span>
+    }
+  </div>
+  <div>
+    <input formControlName="department" placeholder="Department" />
+    @if (invalid('department')) {
+      <span class="error">Use a code of 2 to 5 capital letters, e.g. CSE</span>
+    }
+  </div>
+  <div>
+    <input type="number" formControlName="marks" placeholder="Marks" />
+    @if (invalid('marks')) {
+      <span class="error">Marks must be between 0 and 100</span>
+    }
+  </div>
+
+  <button type="submit">Register</button>
+  <p>{{ message() }}</p>
+</form>
