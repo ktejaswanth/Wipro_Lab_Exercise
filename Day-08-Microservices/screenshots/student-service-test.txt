@@ -1,0 +1,37 @@
+Student Service
+
+Root Add student
+  POST http://localhost:18081/api/students [201 Created, 250B, 828ms]
+  Pass  Status is 201
+
+Root List students
+  GET http://localhost:18081/api/students [200 OK, 247B, 203ms]
+  Pass  Status is 200
+
+Root Get student
+  GET http://localhost:18081/api/students/1 [200 OK, 245B, 28ms]
+  Pass  Status is 200
+
+Root Update student
+  PUT http://localhost:18081/api/students/1 [200 OK, 244B, 50ms]
+  Pass  Status is 200
+
+---------------------------------------------------------------------
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                  4 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                  4 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  0 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                  4 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 1438ms                                        |
+---------------------------------------------------------------------
+| total data received: 325B (approx)                                |
+---------------------------------------------------------------------
+| average response time: 277ms [min: 28ms, max: 828ms, s.d.: 325ms] |
+---------------------------------------------------------------------

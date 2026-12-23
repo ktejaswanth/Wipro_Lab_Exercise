@@ -1,0 +1,37 @@
+Marks Service
+
+Root Add marks
+  POST http://localhost:18083/api/marks [201 Created, 215B, 611ms]
+  Pass  Status is 201
+
+Root List marks
+  GET http://localhost:18083/api/marks [200 OK, 212B, 187ms]
+  Pass  Status is 200
+
+Root Marks of a student
+  GET http://localhost:18083/api/marks/student/1 [200 OK, 212B, 93ms]
+  Pass  Status is 200
+
+Root Invalid score
+  POST http://localhost:18083/api/marks [400 Bad Request, 244B, 100ms]
+  Pass  Status is 400
+
+---------------------------------------------------------------------
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                  4 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                  4 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  0 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                  4 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 1373ms                                        |
+---------------------------------------------------------------------
+| total data received: 242B (approx)                                |
+---------------------------------------------------------------------
+| average response time: 247ms [min: 93ms, max: 611ms, s.d.: 212ms] |
+---------------------------------------------------------------------
