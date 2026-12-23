@@ -1,0 +1,12 @@
+GET / (basic server)
+Hello from Node.js
+
+GET /students
+[{"id":101,"name":"Anil Kumar","department":"CSE","marks":82},{"id":102,"name":"Bhavya Sri","department":"ECE","marks":91},{"id":103,"name":"Charan Teja","department":"IT","marks":67}]
+
+GET /students/102
+{"id":102,"name":"Bhavya Sri","department":"ECE","marks":91}
+
+GET /students/999
+HTTP/1.1 404 Not Found
+{"message":"Student not found"}

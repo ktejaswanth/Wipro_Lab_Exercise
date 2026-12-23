@@ -1,0 +1,11 @@
+{
+  "name": "node-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "basic": "node basic-server.js",
+    "students": "node student-server.js",
+    "examples": "node examples/modules.js && node examples/buffers.js && node examples/streams.js && node examples/files.js"
+  }
+}

@@ -1,0 +1,13 @@
+> npm run examples
+Modules -> total: 232 average: 77.33
+Modules -> platform from the os module: win32
+Buffer bytes: <Buffer 53 74 75 64 65 6e 74>
+Buffer length: 7
+As base64: U3R1ZGVudA==
+ANIL
+BHAVYA
+CHARAN
+File system -> contents:
+Anil Kumar
+Bhavya Sri
+
