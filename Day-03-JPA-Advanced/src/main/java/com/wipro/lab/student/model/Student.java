@@ -1,6 +1,5 @@
 package com.wipro.lab.student.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.util.HashSet;
@@ -22,6 +21,23 @@ public class Student {
 
     private double marks;
 
+    // Student - Address : one to one
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "address_id")
+    private Address address;
+
+    // Department - Students : one to many
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
+
+    // Students - Courses : many to many
+    @ManyToMany
+    @JoinTable(name = "student_courses",
+            joinColumns = @JoinColumn(name = "student_id"),
+            inverseJoinColumns = @JoinColumn(name = "course_id"))
+    private Set<Course> courses = new HashSet<>();
+
     public Student() {
     }
 
@@ -42,4 +58,13 @@ public class Student {
 
     public double getMarks() { return marks; }
     public void setMarks(double marks) { this.marks = marks; }
+
+    public Address getAddress() { return address; }
+    public void setAddress(Address address) { this.address = address; }
+
+    public Department getDepartment() { return department; }
+    public void setDepartment(Department department) { this.department = department; }
+
+    public Set<Course> getCourses() { return courses; }
+    public void setCourses(Set<Course> courses) { this.courses = courses; }
 }
