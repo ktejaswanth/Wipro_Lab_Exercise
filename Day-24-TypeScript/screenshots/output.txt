@@ -1,0 +1,35 @@
+Version 5.9.3
+--- Variables and data types ---
+KL University 3 true A [ 'Anil', 82 ]
+--- Arrays ---
+marks: [ 82, 91, 67, 35, 74 ]
+passed: [ 82, 91, 67, 74 ]
+total: 349
+--- Functions ---
+69.80
+Hello, Anil
+Good morning, Bhavya
+--- Loops and conditions ---
+Student 1: 82 -> Distinction
+Student 2: 91 -> Distinction
+Student 3: 67 -> Pass
+Student 4: 35 -> Fail
+Student 5: 74 -> Pass
+countdown 3
+countdown 2
+countdown 1
+--- Class ---
+101 Anil Kumar (CSE) marks: 82 | passed: true
+--- Inheritance ---
+102 Bhavya Sri (ECE) marks: 91, room B-204
+--- Interfaces ---
+ID card: Anil Kumar, Vijayawada 520001
+ID card: Bhavya Sri, Guntur 
+--- Array of students ---
+┌─────────┬─────┬───────────────┬────────────┬───────┬────────┐
+│ (index) │ id  │ name          │ department │ marks │ passed │
+├─────────┼─────┼───────────────┼────────────┼───────┼────────┤
+│ 0       │ 101 │ 'Anil Kumar'  │ 'CSE'      │ 82    │ true   │
+│ 1       │ 102 │ 'Bhavya Sri'  │ 'ECE'      │ 91    │ true   │
+│ 2       │ 103 │ 'Charan Teja' │ 'IT'       │ 35    │ false  │
+└─────────┴─────┴───────────────┴────────────┴───────┴────────┘
