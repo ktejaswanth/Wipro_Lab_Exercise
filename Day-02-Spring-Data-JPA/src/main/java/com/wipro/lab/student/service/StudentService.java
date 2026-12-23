@@ -24,6 +24,18 @@ public class StudentService {
         return repository.findById(id);
     }
 
+    public List<Student> findByDepartment(String department) {
+        return repository.findByDepartment(department);
+    }
+
+    public List<Student> findByName(String name) {
+        return repository.findByStudentName(name);
+    }
+
+    public List<Student> findByMarksAbove(double marks) {
+        return repository.findByMarksGreaterThan(marks);
+    }
+
     public Student add(Student student) {
         student.setStudentId(null);
         return repository.save(student);

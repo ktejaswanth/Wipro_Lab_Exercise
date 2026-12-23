@@ -28,6 +28,21 @@ public class StudentController {
         return ResponseEntity.of(service.findById(id));
     }
 
+    @GetMapping("/department/{department}")
+    public List<Student> getByDepartment(@PathVariable String department) {
+        return service.findByDepartment(department);
+    }
+
+    @GetMapping("/name/{name}")
+    public List<Student> getByName(@PathVariable String name) {
+        return service.findByName(name);
+    }
+
+    @GetMapping("/marks-above/{marks}")
+    public List<Student> getByMarksAbove(@PathVariable double marks) {
+        return service.findByMarksAbove(marks);
+    }
+
     @PostMapping
     public ResponseEntity<Student> create(@RequestBody Student student) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.add(student));
