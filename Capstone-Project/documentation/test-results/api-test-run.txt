@@ -1,0 +1,107 @@
+Capstone - Student Management
+
+Folder 1 Authentication
+Sub-folder No token is rejected
+  GET http://localhost:18080/api/students [401 Unauthorized, 281B, 397ms]
+  Pass  Status is 401
+
+Sub-folder Wrong password
+  POST http://localhost:18080/api/auth/login [401 Unauthorized, 441B, 247ms]
+  Pass  Status is 401
+
+Sub-folder Login as admin
+  POST http://localhost:18080/api/auth/login [200 OK, 766B, 181ms]
+  Pass  Status is 200
+
+Sub-folder Login as faculty
+  POST http://localhost:18080/api/auth/login [200 OK, 780B, 83ms]
+  Pass  Status is 200
+
+Sub-folder Login as student
+  POST http://localhost:18080/api/auth/login [200 OK, 815B, 72ms]
+  Pass  Status is 200
+
+Sub-folder Current user
+  GET http://localhost:18080/api/auth/me [200 OK, 339B, 24ms]
+  Pass  Status is 200
+
+Folder 2 Admin
+Sub-folder Add course
+  POST http://localhost:18080/api/courses [201 Created, 338B, 317ms]
+  Pass  Status is 201
+
+Sub-folder Register student
+  POST http://localhost:18080/api/students [201 Created, 374B, 192ms]
+  Pass  Status is 201
+
+Sub-folder Duplicate email
+  POST http://localhost:18080/api/students [409 Conflict, 449B, 24ms]
+  Pass  Status is 409
+
+Sub-folder Update student
+  PUT http://localhost:18080/api/students/2 [200 OK, 369B, 59ms]
+  Pass  Status is 200
+
+Sub-folder Notifications from Kafka
+  GET http://localhost:18080/api/marks/notifications [200 OK, 413B, 210ms]
+  Pass  Status is 200
+  Pass  notification created
+
+Folder 3 Faculty
+Sub-folder List students
+  GET http://localhost:18080/api/students [200 OK, 453B, 18ms]
+  Pass  Status is 200
+
+Sub-folder Add marks
+  POST http://localhost:18080/api/marks [201 Created, 337B, 238ms]
+  Pass  Status is 201
+
+Sub-folder Faculty cannot delete a student
+  DELETE http://localhost:18080/api/students/2 [403 Forbidden, 461B, 9ms]
+  Pass  Status is 403
+
+Sub-folder Faculty cannot add a course
+  POST http://localhost:18080/api/courses [403 Forbidden, 461B, 7ms]
+  Pass  Status is 403
+
+Folder 4 Student
+Sub-folder Own report
+  GET http://localhost:18080/api/students/1/report [200 OK, 430B, 262ms]
+  Pass  Status is 200
+  Pass  has marks
+
+Sub-folder Courses
+  GET http://localhost:18080/api/courses [200 OK, 335B, 11ms]
+  Pass  Status is 200
+
+Sub-folder Cannot see another student
+  GET http://localhost:18080/api/students/2 [403 Forbidden, 461B, 12ms]
+  Pass  Status is 403
+
+Sub-folder Cannot list all students
+  GET http://localhost:18080/api/students [403 Forbidden, 461B, 8ms]
+  Pass  Status is 403
+
+Sub-folder Cannot add marks
+  POST http://localhost:18080/api/marks [403 Forbidden, 461B, 8ms]
+  Pass  Status is 403
+
+--------------------------------------------------------------------
+|                         |           executed |            failed |
+--------------------------+--------------------+--------------------
+|              iterations |                  1 |                 0 |
+--------------------------+--------------------+--------------------
+|                requests |                 20 |                 0 |
+--------------------------+--------------------+--------------------
+|            test-scripts |                 20 |                 0 |
+--------------------------+--------------------+--------------------
+|      prerequest-scripts |                  0 |                 0 |
+--------------------------+--------------------+--------------------
+|              assertions |                 22 |                 0 |
+--------------------------------------------------------------------
+| total run duration: 3.9s                                         |
+--------------------------------------------------------------------
+| total data received: 1.78kB (approx)                             |
+--------------------------------------------------------------------
+| average response time: 118ms [min: 7ms, max: 397ms, s.d.: 120ms] |
+--------------------------------------------------------------------

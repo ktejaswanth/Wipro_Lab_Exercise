@@ -1,0 +1,12 @@
+course-service stopped
+GET /api/students/courses -> {"source":"fallback - course service is not available","courses":[]}
+GET /api/students/courses -> {"source":"fallback - course service is not available","courses":[]}
+GET /api/students/courses -> {"source":"fallback - course service is not available","courses":[]}
+
+POST /api/marks while course-service is down ->
+{"timestamp":"2026-12-23T20:07:33.261+00:00","status":503,"error":"Service Unavailable","message":"Student or course service is not available, try again later","path":"/api/marks"} (HTTP 503)
+
+circuit breaker:
+OPEN
+
+other services still answer: GET /api/students -> HTTP 200
