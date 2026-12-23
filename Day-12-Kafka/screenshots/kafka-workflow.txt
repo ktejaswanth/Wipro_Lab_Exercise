@@ -1,0 +1,11 @@
+1. Register a student through the gateway
+{"id":1,"studentName":"Anil Kumar","email":"anil@example.com","department":"CSE"}
+
+2. Producer log (student-service)
+Sent to student-events (offset 0): StudentRegisteredEvent[studentId=1, studentName=Anil Kumar, email=anil@example.com, department=CSE]
+
+3. Consumer log (marks-service)
+Received from student-events: StudentRegisteredEvent[studentId=1, studentName=Anil Kumar, email=anil@example.com, department=CSE]
+
+4. GET /api/marks/registrations
+[{"id":1,"studentId":1,"studentName":"Anil Kumar","department":"CSE"}]
