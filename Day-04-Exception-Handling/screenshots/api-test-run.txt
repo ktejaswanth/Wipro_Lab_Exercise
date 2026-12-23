@@ -1,0 +1,64 @@
+Day 04 - Exceptions and Validation
+
+Root Add student
+  POST http://localhost:8090/students [201 Created, 270B, 1189ms]
+  Pass  Status is 201
+
+Root Duplicate email
+  POST http://localhost:8090/students [409 Conflict, 329B, 38ms]
+  Pass  Status is 409
+
+Root Empty name
+  POST http://localhost:8090/students [400 Bad Request, 313B, 27ms]
+  Pass  Status is 400
+  Pass  name error
+
+Root Invalid email
+  POST http://localhost:8090/students [400 Bad Request, 298B, 13ms]
+  Pass  Status is 400
+  Pass  email error
+
+Root Marks above 100
+  POST http://localhost:8090/students [400 Bad Request, 307B, 15ms]
+  Pass  Status is 400
+  Pass  marks error
+
+Root Invalid marks update
+  PATCH http://localhost:8090/students/1/marks?value=-5 [400 Bad Request, 298B, 21ms]
+  Pass  Status is 400
+
+Root Valid marks update
+  PATCH http://localhost:8090/students/1/marks?value=95 [200 OK, 265B, 113ms]
+  Pass  Status is 200
+
+Root Student not found
+  GET http://localhost:8090/students/9999 [404 Not Found, 313B, 19ms]
+  Pass  Status is 404
+
+Root Bad id type
+  GET http://localhost:8090/students/abc [400 Bad Request, 302B, 14ms]
+  Pass  Status is 400
+
+Root Delete student
+  DELETE http://localhost:8090/students/1 [204 No Content, 112B, 59ms]
+  Pass  Status is 204
+
+----------------------------------------------------------------------
+|                         |            executed |             failed |
+--------------------------+---------------------+---------------------
+|              iterations |                   1 |                  0 |
+--------------------------+---------------------+---------------------
+|                requests |                  10 |                  0 |
+--------------------------+---------------------+---------------------
+|            test-scripts |                  10 |                  0 |
+--------------------------+---------------------+---------------------
+|      prerequest-scripts |                   0 |                  0 |
+--------------------------+---------------------+---------------------
+|              assertions |                  13 |                  0 |
+----------------------------------------------------------------------
+| total run duration: 2.4s                                           |
+----------------------------------------------------------------------
+| total data received: 1.3kB (approx)                                |
+----------------------------------------------------------------------
+| average response time: 150ms [min: 13ms, max: 1189ms, s.d.: 347ms] |
+----------------------------------------------------------------------
