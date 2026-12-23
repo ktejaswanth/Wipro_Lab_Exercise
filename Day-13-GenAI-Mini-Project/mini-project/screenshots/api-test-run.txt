@@ -1,0 +1,71 @@
+Student Management Microservices
+
+Root Add course
+  POST http://localhost:18080/api/courses [201 Created, 168B, 2.4s]
+  Pass  Status is 201
+
+Root Add student
+  POST http://localhost:18080/api/students [201 Created, 202B, 2.3s]
+  Pass  Status is 201
+
+Root Add marks (checks student and course through Feign)
+  POST http://localhost:18080/api/marks [201 Created, 167B, 1162ms]
+  Pass  Status is 201
+
+Root Marks for unknown student
+  POST http://localhost:18080/api/marks [404 Not Found, 221B, 82ms]
+  Pass  Status is 404
+
+Root Student report (calls course and marks services)
+  GET http://localhost:18080/api/students/1/report [200 OK, 260B, 619ms]
+  Pass  Status is 200
+  Pass  has course title
+
+Root Add second course
+  POST http://localhost:18080/api/courses [201 Created, 168B, 27ms]
+  Pass  Status is 201
+
+Root Add second student
+  POST http://localhost:18080/api/students [201 Created, 204B, 38ms]
+  Pass  Status is 201
+
+Root Add marks for second student
+  POST http://localhost:18080/api/marks [201 Created, 167B, 56ms]
+  Pass  Status is 201
+
+Root Duplicate email
+  POST http://localhost:18080/api/students [409 Conflict, 222B, 24ms]
+  Pass  Status is 409
+
+Root Update student
+  PUT http://localhost:18080/api/students/1 [200 OK, 196B, 69ms]
+  Pass  Status is 200
+
+Root Registrations received through Kafka
+  GET http://localhost:18080/api/marks/registrations [200 OK, 255B, 30ms]
+  Pass  Status is 200
+  Pass  two events
+
+Root Courses (circuit breaker)
+  GET http://localhost:18080/api/students/courses [200 OK, 251B, 31ms]
+  Pass  Status is 200
+
+--------------------------------------------------------------------
+|                         |           executed |            failed |
+--------------------------+--------------------+--------------------
+|              iterations |                  1 |                 0 |
+--------------------------+--------------------+--------------------
+|                requests |                 12 |                 0 |
+--------------------------+--------------------+--------------------
+|            test-scripts |                 12 |                 0 |
+--------------------------+--------------------+--------------------
+|      prerequest-scripts |                  0 |                 0 |
+--------------------------+--------------------+--------------------
+|              assertions |                 14 |                 0 |
+--------------------------------------------------------------------
+| total run duration: 7.9s                                         |
+--------------------------------------------------------------------
+| total data received: 1.05kB (approx)                             |
+--------------------------------------------------------------------
+| average response time: 573ms [min: 24ms, max: 2.4s, s.d.: 868ms] |
+--------------------------------------------------------------------
