@@ -1,0 +1,45 @@
+Day 01 - Student REST API
+
+Root Get all students
+  GET http://localhost:8090/students [200 OK, 371B, 348ms]
+  Pass  Status is 200
+
+Root Get student by id
+  GET http://localhost:8090/students/1 [200 OK, 265B, 33ms]
+  Pass  Status is 200
+
+Root Add student
+  POST http://localhost:8090/students [201 Created, 272B, 82ms]
+  Pass  Status is 201
+
+Root Update student
+  PUT http://localhost:8090/students/3 [200 OK, 267B, 8ms]
+  Pass  Status is 200
+
+Root Delete student
+  DELETE http://localhost:8090/students/3 [204 No Content, 112B, 9ms]
+  Pass  Status is 204
+
+Root Get deleted student
+  GET http://localhost:8090/students/3 [404 Not Found, 130B, 6ms]
+  Pass  Status is 404
+
+-------------------------------------------------------------------
+|                         |          executed |            failed |
+--------------------------+-------------------+--------------------
+|              iterations |                 1 |                 0 |
+--------------------------+-------------------+--------------------
+|                requests |                 6 |                 0 |
+--------------------------+-------------------+--------------------
+|            test-scripts |                 6 |                 0 |
+--------------------------+-------------------+--------------------
+|      prerequest-scripts |                 0 |                 0 |
+--------------------------+-------------------+--------------------
+|              assertions |                 6 |                 0 |
+-------------------------------------------------------------------
+| total run duration: 1026ms                                      |
+-------------------------------------------------------------------
+| total data received: 514B (approx)                              |
+-------------------------------------------------------------------
+| average response time: 81ms [min: 6ms, max: 348ms, s.d.: 122ms] |
+-------------------------------------------------------------------
