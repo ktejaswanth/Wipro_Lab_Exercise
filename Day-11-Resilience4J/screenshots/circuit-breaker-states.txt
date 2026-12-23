@@ -1,0 +1,26 @@
+== 1. course-service running
+GET /api/students/courses -> {"source":"course-service","courses":[{"id":1,"title":"Java Programming","credits":4}]}
+state: CLOSED  failed: 0  rejected: 0
+
+== 2. course-service stopped
+GET /api/students/courses -> {"source":"fallback - course service is not available","courses":[]}
+state: CLOSED  failed: 1  rejected: 0
+GET /api/students/courses -> {"source":"fallback - course service is not available","courses":[]}
+state: OPEN  failed: 2  rejected: 0
+GET /api/students/courses -> {"source":"fallback - course service is not available","courses":[]}
+state: OPEN  failed: 2  rejected: 1
+GET /api/students/courses -> {"source":"fallback - course service is not available","courses":[]}
+state: OPEN  failed: 2  rejected: 2
+GET /api/students/courses -> {"source":"fallback - course service is not available","courses":[]}
+state: OPEN  failed: 2  rejected: 3
+GET /api/students/courses -> {"source":"fallback - course service is not available","courses":[]}
+state: OPEN  failed: 2  rejected: 4
+
+== 3. after 12 seconds (wait duration is 10s)
+state: HALF_OPEN  failed: 0  rejected: 0
+
+== 4. course-service started again
+GET /api/students/courses -> {"source":"course-service","courses":[{"id":1,"title":"Java Programming","credits":4}]}
+state: HALF_OPEN  failed: 0  rejected: 0
+GET /api/students/courses -> {"source":"course-service","courses":[{"id":1,"title":"Java Programming","credits":4}]}
+state: CLOSED  failed: 0  rejected: 0
