@@ -1,0 +1,6 @@
+[INFO] Running com.wipro.lab.student.controller.StudentControllerIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.53 s -- in com.wipro.lab.student.controller.StudentControllerIntegrationTest
+[INFO] Running com.wipro.lab.student.service.StudentServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.398 s -- in com.wipro.lab.student.service.StudentServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
