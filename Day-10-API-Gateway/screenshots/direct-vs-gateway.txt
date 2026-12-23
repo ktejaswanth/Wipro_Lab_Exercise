@@ -1,0 +1,7 @@
+Direct access to course-service (port 18082 in this run):
+[{"id":1,"title":"Java Programming","credits":4}]
+status 200, time 0.012236s
+
+Same request through the gateway (port 18080 in this run):
+[{"id":1,"title":"Java Programming","credits":4}]
+status 200, time 0.023616s

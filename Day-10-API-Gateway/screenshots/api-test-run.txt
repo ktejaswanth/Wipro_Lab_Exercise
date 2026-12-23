@@ -1,0 +1,50 @@
+Day 10 - API Gateway
+
+Root Add course
+  POST http://localhost:18080/api/courses [201 Created, 168B, 801ms]
+  Pass  Status is 201
+
+Root Add student
+  POST http://localhost:18080/api/students [201 Created, 202B, 407ms]
+  Pass  Status is 201
+
+Root Add marks (checks student and course through Feign)
+  POST http://localhost:18080/api/marks [201 Created, 167B, 617ms]
+  Pass  Status is 201
+
+Root Marks for unknown student
+  POST http://localhost:18080/api/marks [404 Not Found, 221B, 60ms]
+  Pass  Status is 404
+
+Root Student report (calls course and marks services)
+  GET http://localhost:18080/api/students/1/report [200 OK, 260B, 997ms]
+  Pass  Status is 200
+  Pass  has course title
+
+Root Courses through gateway
+  GET http://localhost:18080/api/courses [200 OK, 165B, 14ms]
+  Pass  Status is 200
+
+Root Unrouted path
+  GET http://localhost:18080/api/unknown [404 Not Found, 204B, 56ms]
+  Pass  Status is 404
+
+---------------------------------------------------------------------
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                  7 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                  7 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  0 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                  8 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 3.5s                                          |
+---------------------------------------------------------------------
+| total data received: 590B (approx)                                |
+---------------------------------------------------------------------
+| average response time: 421ms [min: 14ms, max: 997ms, s.d.: 367ms] |
+---------------------------------------------------------------------
