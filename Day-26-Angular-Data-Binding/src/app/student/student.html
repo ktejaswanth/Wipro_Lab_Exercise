@@ -1,0 +1,22 @@
+<div class="card">
+  <h2>Student profile</h2>
+
+  <!-- property binding -->
+  <img [src]="photo" [alt]="name" width="96" height="96" />
+
+  <!-- interpolation -->
+  <p>Name: {{ name }}</p>
+  <p>Department: {{ department }}</p>
+  <p>Marks: {{ marks }} ({{ marks >= 40 ? 'Pass' : 'Fail' }})</p>
+
+  <!-- event binding -->
+  <button (click)="like()">Appreciate ({{ likes }})</button>
+  <button (click)="toggleEdit()">{{ editable ? 'Done' : 'Edit profile' }}</button>
+
+  <!-- two-way binding -->
+  <div>
+    <input [(ngModel)]="name" [disabled]="!editable" aria-label="name" />
+    <input [(ngModel)]="department" [disabled]="!editable" aria-label="department" />
+    <input type="number" [(ngModel)]="marks" [disabled]="!editable" aria-label="marks" />
+  </div>
+</div>
