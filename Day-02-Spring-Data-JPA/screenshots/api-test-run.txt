@@ -1,0 +1,60 @@
+Day 02 - Student API with MySQL
+
+Root Add Anil
+  POST http://localhost:8090/students [201 Created, 270B, 674ms]
+  Pass  Status is 201
+
+Root Add Bhavya
+  POST http://localhost:8090/students [201 Created, 272B, 34ms]
+  Pass  Status is 201
+
+Root Add temporary student
+  POST http://localhost:8090/students [201 Created, 268B, 21ms]
+  Pass  Status is 201
+
+Root findAll
+  GET http://localhost:8090/students [200 OK, 471B, 189ms]
+  Pass  Status is 200
+
+Root findById
+  GET http://localhost:8090/students/1 [200 OK, 265B, 34ms]
+  Pass  Status is 200
+
+Root findByDepartment
+  GET http://localhost:8090/students/department/CSE [200 OK, 267B, 146ms]
+  Pass  Status is 200
+  Pass  only CSE
+
+Root findByStudentName
+  GET http://localhost:8090/students/name/Bhavya Sri [200 OK, 269B, 15ms]
+  Pass  Status is 200
+  Pass  one match
+
+Root findByMarksGreaterThan
+  GET http://localhost:8090/students/marks-above/85 [200 OK, 269B, 16ms]
+  Pass  Status is 200
+  Pass  all above 85
+
+Root deleteById
+  DELETE http://localhost:8090/students/3 [204 No Content, 112B, 819ms]
+  Pass  Status is 204
+
+---------------------------------------------------------------------
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                  9 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                  9 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  0 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                 12 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 2.7s                                          |
+---------------------------------------------------------------------
+| total data received: 1.02kB (approx)                              |
+---------------------------------------------------------------------
+| average response time: 216ms [min: 15ms, max: 819ms, s.d.: 291ms] |
+---------------------------------------------------------------------
