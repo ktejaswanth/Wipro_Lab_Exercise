@@ -1,0 +1,14 @@
+class: componentDidUpdate 1
+hook: updated 1
+class: componentDidUpdate 2
+hook: updated 2
+class: componentWillUnmount
+hook: unmounted
+class: componentDidMount
+hook: mounted
+class: componentWillUnmount
+hook: unmounted
+class: componentDidMount
+hook: mounted
+class: componentDidUpdate 1
+hook: updated 1
