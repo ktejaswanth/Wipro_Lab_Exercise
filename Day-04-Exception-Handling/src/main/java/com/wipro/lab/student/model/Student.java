@@ -1,6 +1,10 @@
 package com.wipro.lab.student.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "students")
@@ -10,14 +14,19 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long studentId;
 
+    @NotBlank(message = "Student name cannot be empty")
     @Column(nullable = false)
     private String studentName;
 
     private String department;
 
+    @NotBlank(message = "Email is required")
+    @Email(message = "Email must be valid")
     @Column(unique = true)
     private String email;
 
+    @DecimalMin(value = "0", message = "Marks must be at least 0")
+    @DecimalMax(value = "100", message = "Marks cannot be more than 100")
     private double marks;
 
     public Student() {
