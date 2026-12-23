@@ -1,0 +1,57 @@
+Day 07 - Monolith
+
+Root Add department
+  POST http://localhost:8090/departments [201 Created, 190B, 651ms]
+  Pass  Status is 201
+
+Root Add course
+  POST http://localhost:8090/courses [201 Created, 216B, 104ms]
+  Pass  Status is 201
+
+Root Add student
+  POST http://localhost:8090/students [201 Created, 248B, 190ms]
+  Pass  Status is 201
+
+Root Add marks
+  POST http://localhost:8090/marks [201 Created, 215B, 74ms]
+  Pass  Status is 201
+
+Root Marks of student
+  GET http://localhost:8090/marks/student/1 [200 OK, 212B, 244ms]
+  Pass  Status is 200
+
+Root List students
+  GET http://localhost:8090/students [200 OK, 245B, 21ms]
+  Pass  Status is 200
+
+Root Student in unknown department
+  POST http://localhost:8090/students [404 Not Found, 268B, 61ms]
+  Pass  Status is 404
+
+Root Marks for unknown student
+  POST http://localhost:8090/marks [404 Not Found, 265B, 18ms]
+  Pass  Status is 404
+
+Root Score above 100
+  POST http://localhost:8090/marks [400 Bad Request, 240B, 64ms]
+  Pass  Status is 400
+
+---------------------------------------------------------------------
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                  9 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                  9 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  0 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                  9 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 2.1s                                          |
+---------------------------------------------------------------------
+| total data received: 609B (approx)                                |
+---------------------------------------------------------------------
+| average response time: 158ms [min: 18ms, max: 651ms, s.d.: 187ms] |
+---------------------------------------------------------------------
