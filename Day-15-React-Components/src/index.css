@@ -1,0 +1,17 @@
+:root { font-family: system-ui, sans-serif; color: #1f2937; background: #f5f6f8; }
+body { margin: 0; }
+.container { max-width: 900px; margin: 0 auto; padding: 16px; }
+.card { background: #fff; border: 1px solid #e2e5ea; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+header, footer { background: #1f3a5f; color: #fff; padding: 10px 16px; }
+footer { font-size: 13px; text-align: center; }
+nav a { color: #fff; margin-right: 14px; text-decoration: none; }
+nav a.active { text-decoration: underline; font-weight: 600; }
+input, select { padding: 6px 8px; margin: 4px 8px 4px 0; border: 1px solid #c5cad3; border-radius: 4px; }
+button { padding: 6px 12px; margin: 4px 6px 4px 0; border: 0; border-radius: 4px; background: #2563eb; color: #fff; cursor: pointer; }
+button.secondary { background: #6b7280; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #e2e5ea; padding: 6px 10px; text-align: left; }
+.error { color: #b91c1c; font-size: 14px; }
+.pass { color: #15803d; font-weight: 600; }
+.fail { color: #b91c1c; font-weight: 600; }
