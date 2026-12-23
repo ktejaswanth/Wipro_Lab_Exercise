@@ -1,5 +1,6 @@
 package com.wipro.lab.student.controller;
 
+import com.wipro.lab.student.dto.DepartmentSummary;
 import com.wipro.lab.student.dto.StudentRequest;
 import com.wipro.lab.student.model.Course;
 import com.wipro.lab.student.model.Department;
@@ -29,6 +30,31 @@ public class StudentController {
                                        @RequestParam(defaultValue = "asc") String direction) {
         Page<Student> result = service.findPage(page, size, sortBy, direction);
         return new PagedModel<>(result);
+    }
+
+    @GetMapping("/students/department/{name}")
+    public List<Student> byDepartment(@PathVariable String name) {
+        return service.findByDepartment(name);
+    }
+
+    @GetMapping("/students/above-average")
+    public List<Student> aboveAverage() {
+        return service.findAboveAverage();
+    }
+
+    @GetMapping("/students/city/{city}")
+    public List<Student> byCity(@PathVariable String city) {
+        return service.findByCity(city);
+    }
+
+    @GetMapping("/students/course/{title}")
+    public List<Student> byCourse(@PathVariable String title) {
+        return service.findByCourse(title);
+    }
+
+    @GetMapping("/departments/summary")
+    public List<DepartmentSummary> departmentSummary() {
+        return service.departmentSummary();
     }
 
     @PostMapping("/students")

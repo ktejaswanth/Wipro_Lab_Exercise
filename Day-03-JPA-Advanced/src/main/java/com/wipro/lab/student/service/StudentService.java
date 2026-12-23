@@ -1,5 +1,6 @@
 package com.wipro.lab.student.service;
 
+import com.wipro.lab.student.dto.DepartmentSummary;
 import com.wipro.lab.student.dto.StudentRequest;
 import com.wipro.lab.student.model.Course;
 import com.wipro.lab.student.model.Department;
@@ -35,6 +36,26 @@ public class StudentService {
         this.repository = repository;
         this.departmentRepository = departmentRepository;
         this.courseRepository = courseRepository;
+    }
+
+    public List<Student> findByDepartment(String name) {
+        return repository.findByDepartmentName(name);
+    }
+
+    public List<Student> findAboveAverage() {
+        return repository.findAboveAverage();
+    }
+
+    public List<Student> findByCity(String city) {
+        return repository.findByCity(city);
+    }
+
+    public List<Student> findByCourse(String title) {
+        return repository.findByCourseTitle(title);
+    }
+
+    public List<DepartmentSummary> departmentSummary() {
+        return repository.summariseByDepartment();
     }
 
     public List<Department> departments() {
