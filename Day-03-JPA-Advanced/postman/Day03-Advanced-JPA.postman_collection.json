@@ -1,0 +1,304 @@
+{
+  "info": {
+    "name": "Day 03 - Advanced JPA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Page 1, three students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students?page=0&size=3",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"3 rows\", () => pm.expect(pm.response.json().content.length).to.eql(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Page 2",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students?page=1&size=3",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sort by name",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students?sortBy=studentName&size=10",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"first is Anil\", () => pm.expect(pm.response.json().content[0].studentName).to.eql('Anil Kumar'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sort by marks, highest first",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students?sortBy=marks&direction=desc&size=10",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"first is 91\", () => pm.expect(pm.response.json().content[0].marks).to.eql(91));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students of CSE",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/department/CSE",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"3 in CSE\", () => pm.expect(pm.response.json().length).to.eql(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Above average (JPQL)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/above-average",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "By city (JPQL)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/city/Guntur",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "By course (JPQL)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/course/Java Programming",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Department summary (JPQL)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/departments/summary",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/departments",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/courses",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add student with address",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Harika Devi\",\n  \"email\": \"harika@example.com\",\n  \"marks\": 79,\n  \"department\": \"IT\",\n  \"address\": {\n    \"street\": \"Lake View\",\n    \"city\": \"Vijayawada\",\n    \"pincode\": \"520002\"\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"id\", pm.response.json().studentId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enroll in a course",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/students/{{id}}/courses/1",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"course added\", () => pm.expect(pm.response.json().courses.length).to.eql(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown department",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"X\",\n  \"email\": \"x@example.com\",\n  \"marks\": 1,\n  \"department\": \"ZZ\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

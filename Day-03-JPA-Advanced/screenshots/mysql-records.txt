@@ -1,0 +1,36 @@
++------------------------------+
+| Tables_in_studentdb_advanced |
++------------------------------+
+| addresses                    |
+| courses                      |
+| departments                  |
+| student_courses              |
+| students                     |
++------------------------------+
++---------------+------------+------------+-------+
+| student_name  | department | city       | marks |
++---------------+------------+------------+-------+
+| Anil Kumar    | CSE        | Vijayawada |    82 |
+| Bhavya Sri    | ECE        | Guntur     |    91 |
+| Charan Teja   | IT         | Hyderabad  |    67 |
+| Divya Rani    | CSE        | Vijayawada |    74 |
+| Eswar Rao     | ECE        | Vizag      |    58 |
+| Farhana Begum | CSE        | Guntur     |    88 |
+| Ganesh Babu   | IT         | Tirupati   |    45 |
+| Harika Devi   | IT         | Vijayawada |    79 |
++---------------+------------+------------+-------+
++---------------+------------------+
+| student_name  | title            |
++---------------+------------------+
+| Anil Kumar    | Database Systems |
+| Anil Kumar    | Java Programming |
+| Bhavya Sri    | Java Programming |
+| Charan Teja   | Database Systems |
+| Charan Teja   | Web Technologies |
+| Divya Rani    | Web Technologies |
+| Eswar Rao     | Database Systems |
+| Farhana Begum | Java Programming |
+| Farhana Begum | Web Technologies |
+| Ganesh Babu   | Java Programming |
+| Harika Devi   | Java Programming |
++---------------+------------------+
